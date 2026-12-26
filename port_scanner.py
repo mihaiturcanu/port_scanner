@@ -23,3 +23,12 @@ group.add_argument('-c', action = 'store_true', dest = 'common', help = 'scan on
 group.add_argument('-r', type = int, nargs = 2, dest = 'range', help = 'specify range of ports to scan')
 group.add_argument('-p', type = int, nargs = '+', dest = 'ports', help = 'specify ports to scan')
 args = parser.parse_args()
+
+if(args.common):
+	scan_ports(1, 1024, args.ipaddress)
+
+if(args.range):
+	start_port, end_port = args.range
+	if(check_range(start_port, end_port) == 1):
+		scan_ports(start_port, end_port, args.ipaddress)
+		
