@@ -6,14 +6,18 @@ understand them better.
 To build the tool, I used the <code>argparse</code> and <code>socket</code> libraries.
 
 Currently, the port scanner has the following features:
-1. Can scan well-known *TCP* ports (1-1023)
+1. Can scan well-known **TCP** ports (1-1023)
 2. Can scan a range of ports or specific ports
-3. Shows open ports
+3. Shows open ports and services associated to those ports
 
 ## How to use the tool
 Clone the repository:
 ```
 git clone URL_to_repo
+```
+Enter the cloned repo
+```
+cd path/to/repo
 ```
 To get help and see all available options:
 ```
@@ -23,8 +27,8 @@ python3 port_scanner.py -h
 ## Potential improvements
 The project can be improved by:
 1. Adding UDP port scanning
-2. Identifying the service associated to a port number (at least for well-known ports)
+2. Identifying the service associated to a port number (at least for well-known ports) - **added on 27.12.2026**
 3. Adding an option to customise the connection timeout for the socket (current default: 1 second)
 
 ## Disclaimer
-Use this tool to run scans *only on infrastructure you own OR have the permission to do port scans*.
+Use this tool to run scans **only on infrastructure you own OR have the permission to do port scans**.

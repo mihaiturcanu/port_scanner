@@ -13,7 +13,15 @@ def scan_ports(start_port, end_port, ip):
 			sock.settimeout(1)
 			result = sock.connect_ex((ip, port))
 			if (result == 0):
-				print(f"Port {port} is open")
+				service = get_service(port)
+				print(f"[OPEN] {port} - {service}")
+
+def get_service(port):
+	try:
+		service = socket.getservbyport(port)
+	except:
+		service = "Unknown"
+	return service
 
 # Create the parser and add necessary arguments
 parser = argparse.ArgumentParser(description = 'Port Scanner')
@@ -41,6 +49,7 @@ try:
 				sock.settimeout(1)
 				result = sock.connect_ex((args.ipaddress, port))
 				if (result == 0):
-					print(f"Port {port} is open")
+					service = get_service(port)
+					print(f"[OPEN] {port} - {service}")
 except:
-	print("An exception occurred. Execution aborted")
+	print("An exception occurred. Execution aborted.")
